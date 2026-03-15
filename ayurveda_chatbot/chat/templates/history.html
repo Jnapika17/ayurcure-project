@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Chat History</h3>
+
+<div class="card p-3">
+    {% for chat in chats %}
+        <p><b>Date:</b> {{ chat.created_at }}</p>
+        <p><strong>Symptom:</strong> {{ chat.message }}</p>
+        <p><strong>AI Advice:</strong> {{ chat.ai_reply|linebreaks }}</p>
+        <hr>
+    {% endfor %}
+</div>
+
+{% endblock %}

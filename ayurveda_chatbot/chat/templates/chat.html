@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h3>Ayurvedic AI Chat</h3>
+
+<form method="post" class="mb-3">
+    {% csrf_token %}
+    <div class="input-group">
+        <input class="form-control" name="message" placeholder="Enter your symptoms...">
+        <button class="btn btn-success">Send</button>
+    </div>
+</form>
+
+<div class="card p-3">
+    {% for chat in chats %}
+        <p><strong>You:</strong> {{ chat.message }}</p>
+        <p><strong>AI:</strong> {{ chat.ai_reply|linebreaks }}</p>
+        <hr>
+    {% empty %}
+        <p>No chats yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

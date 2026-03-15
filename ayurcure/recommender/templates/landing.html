@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome to AyurCure</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #fdfcf0; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .welcome-card { text-align: center; padding: 50px; background: white; border-radius: 20px; shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="welcome-card">
+        <h1 class="text-success mb-4">🌿 AyurCure</h1>
+        <p class="lead mb-4">Discover ancient wisdom through modern AI.</p>
+        <div class="d-grid gap-2 d-md-block">
+            <a href="{% url 'login' %}" class="btn btn-dark btn-lg px-4">Login</a>
+            <a href="{% url 'register' %}" class="btn btn-outline-success btn-lg px-4">Register</a>
+        </div>
+    </div>
+</body>
+</html>

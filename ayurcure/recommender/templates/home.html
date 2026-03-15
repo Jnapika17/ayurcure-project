@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AyurCure</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; display: flex; margin: 0; background: #fdfcf0; }
+        .sidebar { width: 250px; background: #2d3e50; color: white; height: 100vh; padding: 20px; }
+        .main { flex: 1; padding: 40px; }
+        .chat-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        textarea { width: 100%; border: 1px solid #ddd; border-radius: 5px; padding: 10px; }
+        button { background: #4CAF50; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>History</h2>
+        {% for item in history %}
+            <p style="font-size: 0.8em; border-bottom: 1px solid #444;">{{ item.created_at|date:"M d" }}: {{ item.symptoms|truncatechars:20 }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="main">
+        <h1>Welcome to AyurCure</h1>
+        <div class="chat-card">
+            <form method="POST" action="{% url 'home' %}">
+                {% csrf_token %}
+                <label>How are you feeling today?</label>
+                {{ form.symptoms }}
+                <button type="submit">Get Ayur-Recommendation</button>
+            </form>
+        </div>
+
+        {% if result %}
+        <div class="chat-card" style="margin-top: 20px; border-left: 5px solid #4CAF50;">
+            <h3>Your Path to Cure:</h3>
+            <p>{{ result|linebreaks }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

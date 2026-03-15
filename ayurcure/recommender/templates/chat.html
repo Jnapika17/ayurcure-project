@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyurCure | AI Consultation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root { --ayur-green: #198754; --ayur-dark: #2d3e50; }
+        body { background-color: #f4f7f6; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .sidebar { height: 100vh; background: var(--ayur-dark); color: white; position: fixed; left: 0; top: 0; overflow-y: auto; z-index: 1000; }
+        .main-content { margin-left: 16.666667%; padding: 40px; } /* Adjust based on col-2 width */
+        .chat-card { border: none; border-radius: 15px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); background: white; }
+        .history-card { background: rgba(255,255,255,0.1); border-radius: 10px; transition: 0.3s; cursor: pointer; }
+        .history-card:hover { background: rgba(255,255,255,0.2); }
+        .btn-ayur { background-color: var(--ayur-green); color: white; border-radius: 8px; padding: 12px 30px; }
+        .btn-ayur:hover { background-color: #146c43; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 sidebar d-none d-md-block p-4">
+            <h3 class="fw-bold text-success mb-4"><i class="bi bi-leaf-fill"></i> AyurCure</h3>
+            <hr class="text-secondary">
+            <p class="small text-uppercase fw-bold text-secondary">Past Consultations</p>
+            
+            {% for item in history %}
+            <a href="{% url 'consultation_detail' item.id %}" class="text-decoration-none">
+                <div class="history-card p-3 mb-2">
+                    <div class="small fw-bold text-white">{{ item.created_at|date:"d M Y" }}</div>
+                    <div class="small text-white-50 text-truncate">{{ item.symptoms }}</div>
+                </div>
+            </a>
+            {% empty %}
+            <p class="small text-muted">No history found.</p>
+            {% endfor %}
+
+            <div class="position-absolute bottom-0 start-0 w-100 p-4">
+                <a href="{% url 'home' %}" class="btn btn-success btn-sm w-100 mb-2">New Consultation</a>
+                <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm w-100">Logout</a>
+            </div>
+        </div>
+
+        <main class="col-md-9 col-lg-10 main-content">
+            <div class="container" style="max-width: 900px;">
+                <div class="mb-5">
+                    <h2 class="fw-bold">Namaste, {{ user.username }}</h2>
+                    <p class="text-muted">Tell us how you feel, and our AI will suggest Ayurvedic remedies.</p>
+                </div>
+
+                <div class="card chat-card p-4 mb-4">
+                    <form method="POST" action="{% url 'home' %}">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label class="form-label fw-bold"><i class="bi bi-chat-dots-fill me-2 text-success"></i>Describe your symptoms</label>
+                            {{ form.symptoms }}
+                        </div>
+                        <button type="submit" class="btn btn-ayur fw-bold shadow-sm">Get Recommendation</button>
+                    </form>
+                </div>
+
+                {% if result %}
+                <div id="result-section" class="card chat-card p-4 border-start border-success border-5 animate__animated animate__fadeIn">
+                    <h5 class="text-success fw-bold"><i class="bi bi-stars"></i> Ayurvedic Insight</h5>
+                    <div class="bg-light p-3 rounded mt-2 content-area" id="recommendation-content">
+                        {{ result }}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+    const content = document.getElementById('recommendation-content');
+    if (content) {
+        content.innerHTML = marked.parse(content.textContent);
+    }
+</script>
+</body>
+</html>
